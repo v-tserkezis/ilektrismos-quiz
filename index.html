@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ηλεκτρισμός - Εξάσκηση Ε' Δημοτικού</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fff8e7;
+    --bg-card: #ffffff;
+    --primary: #ffb703;
+    --primary-dark: #fb8500;
+    --accent: #219ebc;
+    --accent-dark: #023047;
+    --success: #06a77d;
+    --success-bg: #d4f4e8;
+    --error: #e63946;
+    --error-bg: #ffe0e3;
+    --text: #023047;
+    --text-soft: #5a7687;
+    --border: #ffe29a;
+    --shadow: 0 6px 0 rgba(251, 133, 0, 0.15);
+    --shadow-lg: 0 10px 30px rgba(2, 48, 71, 0.12);
+  }
+
+  html, body {
+    min-height: 100vh;
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(circle at 10% 10%, #ffdd93 0, transparent 40%),
+      radial-gradient(circle at 90% 85%, #8ecae6 0, transparent 40%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+
+  .material-icons-round {
+    font-family: 'Material Icons Round';
+    vertical-align: middle;
+    font-feature-settings: 'liga';
+  }
+
+  .app {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+  }
+
+  /* ===== Header ===== */
+  header {
+    text-align: center;
+    margin-bottom: 32px;
+    padding: 20px 0;
+  }
+  header .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 12px 24px;
+    border-radius: 100px;
+    border: 3px solid var(--primary);
+    box-shadow: var(--shadow);
+  }
+  header .logo .material-icons-round {
+    font-size: 36px;
+    color: var(--primary-dark);
+  }
+  header h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    color: var(--text);
+    font-weight: 700;
+  }
+  header .subtitle {
+    margin-top: 12px;
+    color: var(--text-soft);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  /* ===== Screens ===== */
+  .screen { display: none; animation: fadeIn 0.4s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== Topic Menu ===== */
+  .intro {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 1.1rem;
+    color: var(--text-soft);
+  }
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+  }
+  .topic-card {
+    background: var(--bg-card);
+    border: 3px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow);
+    text-align: left;
+    font-family: inherit;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .topic-card:hover, .topic-card:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 0 rgba(251, 133, 0, 0.2);
+    outline: none;
+  }
+  .topic-card .icon-wrap {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffdd93, #ffb703);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .topic-card .icon-wrap .material-icons-round {
+    font-size: 32px;
+    color: white;
+  }
+  .topic-card .topic-info h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .topic-card .topic-info p {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    font-weight: 500;
+  }
+
+  /* ===== Quiz Screen ===== */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .quiz-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  .quiz-title .material-icons-round {
+    color: var(--primary-dark);
+    font-size: 28px;
+  }
+  .progress-info {
+    font-weight: 600;
+    color: var(--text-soft);
+    background: white;
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 2px solid var(--border);
+  }
+  .progress-bar {
+    height: 12px;
+    background: white;
+    border-radius: 100px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    border: 2px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+    transition: width 0.4s ease;
+    border-radius: 100px;
+  }
+
+  .question-card {
+    background: var(--bg-card);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--shadow-lg);
+    border: 3px solid var(--border);
+  }
+  .q-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .q-type-badge .material-icons-round { font-size: 18px; }
+  .q-type-badge.multi { background: var(--primary-dark); }
+
+  .question-text {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 22px;
+    color: var(--text);
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fafafa;
+    border: 3px solid #e8e8e8;
+    border-radius: 16px;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: left;
+    width: 100%;
+    color: var(--text);
+  }
+  .option:hover:not(.locked) {
+    border-color: var(--accent);
+    background: #e8f4fa;
+    transform: translateX(4px);
+  }
+  .option .check-box {
+    width: 28px;
+    height: 28px;
+    border: 3px solid #c5c5c5;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    transition: all 0.15s;
+  }
+  .option.radio .check-box { border-radius: 50%; }
+  .option .check-box .material-icons-round {
+    font-size: 22px;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .option.selected .check-box {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .option.selected .check-box .material-icons-round { opacity: 1; }
+
+  /* Feedback states */
+  .option.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+  }
+  .option.correct .check-box {
+    background: var(--success);
+    border-color: var(--success);
+  }
+  .option.correct .check-box .material-icons-round { opacity: 1; }
+  .option.wrong {
+    background: var(--error-bg);
+    border-color: var(--error);
+  }
+  .option.wrong .check-box {
+    background: var(--error);
+    border-color: var(--error);
+  }
+  .option.wrong .check-box .material-icons-round { opacity: 1; }
+  .option.locked { cursor: default; }
+
+  /* Feedback box */
+  .feedback {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    display: none;
+    animation: pop 0.3s ease;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct {
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+  }
+  .feedback.wrong {
+    background: var(--error-bg);
+    border: 2px solid var(--error);
+  }
+  @keyframes pop {
+    0% { transform: scale(0.95); opacity: 0; }
+    60% { transform: scale(1.02); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .feedback-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .feedback.correct .feedback-title { color: var(--success); }
+  .feedback.wrong .feedback-title { color: var(--error); }
+  .feedback-text {
+    line-height: 1.5;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 100px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    box-shadow: 0 4px 0 #c95c00;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #c95c00;
+  }
+  .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #c95c00; }
+  .btn-primary:disabled {
+    background: #ccc;
+    box-shadow: 0 4px 0 #999;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-secondary {
+    background: white;
+    color: var(--text);
+    border: 3px solid var(--border);
+  }
+  .btn-secondary:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  .quiz-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .exit-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .btn-exit {
+    background: transparent;
+    color: var(--text-soft);
+    border: 2px dashed #c8d4dc;
+    padding: 10px 22px;
+    font-size: 0.9rem;
+  }
+  .btn-exit:hover {
+    color: var(--error);
+    border-color: var(--error);
+    border-style: solid;
+  }
+
+  .btn-secondary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  .hint {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    font-style: italic;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hint .material-icons-round { font-size: 18px; }
+
+  /* ===== Results Screen ===== */
+  .results-card {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    border: 3px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .score-big {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 4.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin: 12px 0;
+  }
+  .score-label {
+    font-size: 1.2rem;
+    color: var(--text-soft);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .result-icon {
+    font-size: 80px !important;
+    margin-bottom: 8px;
+  }
+  .result-icon.great { color: var(--success); }
+  .result-icon.good { color: var(--primary-dark); }
+  .result-icon.try { color: var(--accent); }
+  .result-message {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .review-section {
+    background: white;
+    border-radius: 24px;
+    padding: 28px;
+    border: 3px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 24px;
+  }
+  .review-section h2 {
+    font-family: 'Fredoka', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: var(--error);
+  }
+  .review-item {
+    padding: 16px;
+    background: #fff9f9;
+    border-radius: 14px;
+    border-left: 5px solid var(--error);
+    margin-bottom: 14px;
+  }
+  .review-item .r-q {
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .review-item .r-answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 6px 0;
+    font-size: 0.95rem;
+  }
+  .review-item .r-answer .material-icons-round { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .r-answer.correct-ans { color: var(--success); }
+  .r-answer.your-ans { color: var(--error); }
+  .review-item .r-explain {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #fffbe8;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text);
+    border-left: 3px solid var(--primary);
+  }
+
+  .results-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Confetti for good score */
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1000;
+  }
+  .confetti {
+    position: absolute;
+    width: 10px; height: 10px;
+    animation: fall 3s linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  @media (max-width: 600px) {
+    .app { padding: 16px 14px 60px; }
+    header h1 { font-size: 1.2rem; }
+    .question-card, .results-card, .review-section { padding: 20px; }
+    .question-text { font-size: 1.1rem; }
+    .score-big { font-size: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header>
+    <div class="logo">
+      <span class="material-icons-round">bolt</span>
+      <h1>Ηλεκτρισμός</h1>
+    </div>
+    <p class="subtitle">Εξάσκηση Φυσικής - Ε' Δημοτικού</p>
+  </header>
+
+  <!-- Topic Menu Screen -->
+  <section id="menu-screen" class="screen active">
+    <p class="intro">Διάλεξε ένα θέμα για να ξεκινήσεις!</p>
+    <div class="topics-grid" id="topics-grid"></div>
+  </section>
+
+  <!-- Quiz Screen -->
+  <section id="quiz-screen" class="screen">
+    <div class="quiz-header">
+      <div class="quiz-title" id="quiz-title"></div>
+      <div class="progress-info" id="progress-info"></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="question-card" id="question-card"></div>
+    <div class="exit-wrap">
+      <button class="btn btn-exit" id="btn-exit">
+        <span class="material-icons-round">logout</span>
+        Έξοδος από το τεστ
+      </button>
+    </div>
+  </section>
+
+  <!-- Results Screen -->
+  <section id="results-screen" class="screen">
+    <div class="results-card">
+      <span class="material-icons-round result-icon" id="result-icon">emoji_events</span>
+      <div class="score-label">Η βαθμολογία σου</div>
+      <div class="score-big" id="score-display">0/0</div>
+      <div class="result-message" id="result-message"></div>
+    </div>
+    <div id="review-container"></div>
+    <div class="results-actions">
+      <button class="btn btn-primary" id="btn-retry">
+        <span class="material-icons-round">replay</span>
+        Ξανά το ίδιο θέμα
+      </button>
+      <button class="btn btn-secondary" id="btn-menu">
+        <span class="material-icons-round">grid_view</span>
+        Άλλο θέμα
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// =============== STATE ===============
+let quizData = null;
+let currentTopic = null;
+let currentQuestions = [];
+let currentIndex = 0;
+// answers[i] = { selected: [indices], checked: true/false } — persists per question
+let answers = [];
+
+// =============== LOAD ===============
+async function loadData() {
+  try {
+    const res = await fetch('questions.json');
+    quizData = await res.json();
+    renderMenu();
+  } catch (e) {
+    document.getElementById('topics-grid').innerHTML =
+      '<p style="grid-column:1/-1;text-align:center;color:var(--error)">Σφάλμα φόρτωσης ερωτήσεων</p>';
+    console.error(e);
+  }
+}
+
+// =============== MENU ===============
+function renderMenu() {
+  const grid = document.getElementById('topics-grid');
+  grid.innerHTML = '';
+  quizData.topics.forEach(topic => {
+    const btn = document.createElement('button');
+    btn.className = 'topic-card';
+    btn.innerHTML = `
+      <div class="icon-wrap">
+        <span class="material-icons-round">${topic.icon}</span>
+      </div>
+      <div class="topic-info">
+        <h3>${topic.title}</h3>
+        <p>${topic.questions.length} ερωτήσεις</p>
+      </div>
+    `;
+    btn.addEventListener('click', () => startQuiz(topic));
+    grid.appendChild(btn);
+  });
+}
+
+// =============== QUIZ START ===============
+function startQuiz(topic) {
+  currentTopic = topic;
+  currentQuestions = [...topic.questions];
+  currentIndex = 0;
+  answers = currentQuestions.map(() => ({ selected: [], checked: false }));
+  showScreen('quiz-screen');
+
+  document.getElementById('quiz-title').innerHTML =
+    `<span class="material-icons-round">${topic.icon}</span> ${topic.title}`;
+  renderQuestion();
+}
+
+// =============== QUESTION RENDER ===============
+function renderQuestion() {
+  const q = currentQuestions[currentIndex];
+  const state = answers[currentIndex];
+  const total = currentQuestions.length;
+
+  document.getElementById('progress-info').textContent =
+    `Ερώτηση ${currentIndex + 1} / ${total}`;
+  // Progress fills up to current completed question
+  const progressPct = state.checked
+    ? ((currentIndex + 1) / total) * 100
+    : (currentIndex / total) * 100;
+  document.getElementById('progress-fill').style.width = `${progressPct}%`;
+
+  const isMulti = q.type === 'multi';
+  const isLast = currentIndex === currentQuestions.length - 1;
+  const card = document.getElementById('question-card');
+
+  // Decide primary button: Check vs Next vs Results
+  let primaryBtnHtml;
+  if (state.checked) {
+    primaryBtnHtml = isLast
+      ? '<span class="material-icons-round">emoji_events</span> Τα αποτελέσματα'
+      : '<span class="material-icons-round">arrow_forward</span> Επόμενη ερώτηση';
+  } else {
+    primaryBtnHtml = '<span class="material-icons-round">check</span> Έλεγχος';
+  }
+
+  const prevDisabled = currentIndex === 0 ? 'disabled' : '';
+
+  card.innerHTML = `
+    <div class="q-type-badge ${isMulti ? 'multi' : ''}">
+      <span class="material-icons-round">${isMulti ? 'checklist' : 'radio_button_checked'}</span>
+      ${isMulti ? 'Πολλαπλών επιλογών' : 'Μίας επιλογής'}
+    </div>
+    <div class="question-text">${q.question}</div>
+    ${isMulti && !state.checked ? '<div class="hint"><span class="material-icons-round">info</span>Μπορείς να επιλέξεις πολλές σωστές απαντήσεις</div>' : ''}
+    <div class="options" id="options-list"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="quiz-actions">
+      <button class="btn btn-secondary" id="btn-prev" ${prevDisabled}>
+        <span class="material-icons-round">arrow_back</span>
+        Προηγούμενη
+      </button>
+      <button class="btn btn-primary" id="btn-primary">
+        ${primaryBtnHtml}
+      </button>
+    </div>
+  `;
+
+  // Render options
+  const list = document.getElementById('options-list');
+  q.options.forEach((opt, i) => {
+    const el = document.createElement('button');
+    el.className = 'option' + (isMulti ? '' : ' radio');
+    el.innerHTML = `
+      <span class="check-box"><span class="material-icons-round">${isMulti ? 'check' : 'circle'}</span></span>
+      <span>${opt}</span>
+    `;
+    el.addEventListener('click', () => toggleOption(i, el));
+    list.appendChild(el);
+  });
+
+  // If already answered, show the locked/feedback state
+  if (state.checked) {
+    applyFeedbackUI();
+  } else {
+    // Restore any selections made but not yet checked
+    state.selected.forEach(i => {
+      list.children[i].classList.add('selected');
+    });
+    updatePrimaryButton();
+  }
+
+  // Attach button handlers
+  document.getElementById('btn-prev').addEventListener('click', goPrev);
+  document.getElementById('btn-primary').addEventListener('click', onPrimaryClick);
+}
+
+function onPrimaryClick() {
+  const state = answers[currentIndex];
+  if (state.checked) {
+    goNext();
+  } else {
+    checkAnswer();
+  }
+}
+
+function toggleOption(idx, el) {
+  const state = answers[currentIndex];
+  if (state.checked) return;
+
+  const q = currentQuestions[currentIndex];
+  const isMulti = q.type === 'multi';
+
+  if (isMulti) {
+    const pos = state.selected.indexOf(idx);
+    if (pos === -1) {
+      state.selected.push(idx);
+      el.classList.add('selected');
+    } else {
+      state.selected.splice(pos, 1);
+      el.classList.remove('selected');
+    }
+  } else {
+    state.selected = [idx];
+    document.querySelectorAll('#options-list .option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+  updatePrimaryButton();
+}
+
+function updatePrimaryButton() {
+  const state = answers[currentIndex];
+  document.getElementById('btn-primary').disabled =
+    !state.checked && state.selected.length === 0;
+}
+
+// =============== CHECK ===============
+function checkAnswer() {
+  const state = answers[currentIndex];
+  if (state.checked || state.selected.length === 0) return;
+  state.checked = true;
+  applyFeedbackUI();
+
+  // Update progress bar to include this question
+  const total = currentQuestions.length;
+  document.getElementById('progress-fill').style.width =
+    `${((currentIndex + 1) / total) * 100}%`;
+
+  // Switch primary button text
+  const isLast = currentIndex === currentQuestions.length - 1;
+  const btn = document.getElementById('btn-primary');
+  btn.innerHTML = isLast
+    ? '<span class="material-icons-round">emoji_events</span> Τα αποτελέσματα'
+    : '<span class="material-icons-round">arrow_forward</span> Επόμενη ερώτηση';
+  btn.disabled = false;
+}
+
+function applyFeedbackUI() {
+  const q = currentQuestions[currentIndex];
+  const state = answers[currentIndex];
+  const correct = [...q.answer].sort();
+  const userAns = [...state.selected].sort();
+  const isCorrect =
+    correct.length === userAns.length &&
+    correct.every((v, i) => v === userAns[i]);
+
+  const opts = document.querySelectorAll('#options-list .option');
+  opts.forEach((el, i) => {
+    el.classList.add('locked');
+    el.classList.remove('selected');
+    if (correct.includes(i)) {
+      el.classList.add('correct');
+    } else if (userAns.includes(i)) {
+      el.classList.add('wrong');
+    }
+  });
+
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback show ' + (isCorrect ? 'correct' : 'wrong');
+  fb.innerHTML = `
+    <div class="feedback-title">
+      <span class="material-icons-round">${isCorrect ? 'celebration' : 'lightbulb'}</span>
+      ${isCorrect ? 'Μπράβο! Σωστή απάντηση' : 'Δεν πειράζει, ας μάθουμε κάτι!'}
+    </div>
+    <div class="feedback-text">${q.explanation}</div>
+  `;
+}
+
+function goPrev() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+  }
+}
+
+function goNext() {
+  if (currentIndex < currentQuestions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+// =============== RESULTS ===============
+function computeMistakes() {
+  const mistakes = [];
+  currentQuestions.forEach((q, idx) => {
+    const state = answers[idx];
+    const correct = [...q.answer].sort();
+    const userAns = [...state.selected].sort();
+    const isCorrect =
+      state.checked &&
+      correct.length === userAns.length &&
+      correct.every((v, i) => v === userAns[i]);
+    if (!isCorrect) {
+      mistakes.push({
+        question: q.question,
+        options: q.options,
+        correct: correct,
+        userAns: userAns,
+        explanation: q.explanation
+      });
+    }
+  });
+  return mistakes;
+}
+
+function showResults() {
+  showScreen('results-screen');
+  const total = currentQuestions.length;
+  const mistakes = computeMistakes();
+  const correctCount = total - mistakes.length;
+  const pct = correctCount / total;
+
+  document.getElementById('score-display').textContent = `${correctCount}/${total}`;
+
+  const iconEl = document.getElementById('result-icon');
+  const msgEl = document.getElementById('result-message');
+  iconEl.classList.remove('great', 'good', 'try');
+
+  if (pct === 1) {
+    iconEl.textContent = 'emoji_events';
+    iconEl.classList.add('great');
+    msgEl.textContent = 'Τέλεια! Όλες σωστές! Είσαι πρωταθλητής!';
+    fireConfetti();
+  } else if (pct >= 0.7) {
+    iconEl.textContent = 'star';
+    iconEl.classList.add('good');
+    msgEl.textContent = 'Πολύ καλή δουλειά! Συνέχισε έτσι!';
+    fireConfetti();
+  } else if (pct >= 0.5) {
+    iconEl.textContent = 'thumb_up';
+    iconEl.classList.add('good');
+    msgEl.textContent = 'Καλή προσπάθεια! Ρίξε μια ματιά στα λάθη.';
+  } else {
+    iconEl.textContent = 'school';
+    iconEl.classList.add('try');
+    msgEl.textContent = 'Μην το βάζεις κάτω! Ας δούμε μαζί τι θέλει λίγη εξάσκηση.';
+  }
+
+  renderReview(mistakes);
+}
+
+function renderReview(mistakes) {
+  const container = document.getElementById('review-container');
+  if (mistakes.length === 0) {
+    container.innerHTML = `
+      <div class="review-section" style="text-align:center;border-color:var(--success)">
+        <h2 style="color:var(--success);justify-content:center">
+          <span class="material-icons-round">verified</span>
+          Καμία λάθος απάντηση!
+        </h2>
+        <p style="color:var(--text-soft)">Γνωρίζεις πολύ καλά το θέμα.</p>
+      </div>
+    `;
+    return;
+  }
+
+  let html = `
+    <div class="review-section">
+      <h2>
+        <span class="material-icons-round">fact_check</span>
+        Ας δούμε τα λάθη (${mistakes.length})
+      </h2>
+  `;
+
+  mistakes.forEach((m, idx) => {
+    const correctText = m.correct.map(i => m.options[i]).join(', ');
+    const yourText = m.userAns.length
+      ? m.userAns.map(i => m.options[i]).join(', ')
+      : '(χωρίς απάντηση)';
+    html += `
+      <div class="review-item">
+        <div class="r-q">${idx + 1}. ${m.question}</div>
+        <div class="r-answer your-ans">
+          <span class="material-icons-round">close</span>
+          <span><strong>Η απάντησή σου:</strong> ${yourText}</span>
+        </div>
+        <div class="r-answer correct-ans">
+          <span class="material-icons-round">check_circle</span>
+          <span><strong>Σωστή απάντηση:</strong> ${correctText}</span>
+        </div>
+        <div class="r-explain">
+          <span class="material-icons-round" style="color:var(--primary-dark);font-size:20px;vertical-align:-4px">tips_and_updates</span>
+          ${m.explanation}
+        </div>
+      </div>
+    `;
+  });
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+// =============== NAV ===============
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function goToMenu() { showScreen('menu-screen'); }
+
+function exitQuiz() {
+  const anyAnswered = answers.some(a => a.checked);
+  if (anyAnswered) {
+    if (!confirm('Θέλεις σίγουρα να βγεις από το τεστ; Η πρόοδός σου θα χαθεί.')) {
+      return;
+    }
+  }
+  goToMenu();
+}
+
+document.getElementById('btn-exit').addEventListener('click', exitQuiz);
+document.getElementById('btn-retry').addEventListener('click', () => startQuiz(currentTopic));
+document.getElementById('btn-menu').addEventListener('click', goToMenu);
+
+// =============== CONFETTI ===============
+function fireConfetti() {
+  const colors = ['#ffb703', '#fb8500', '#219ebc', '#06a77d', '#e63946', '#8ecae6'];
+  const container = document.createElement('div');
+  container.className = 'confetti-container';
+  document.body.appendChild(container);
+
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + '%';
+    c.style.top = '-20px';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    c.style.animationDelay = Math.random() * 0.8 + 's';
+    c.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+    container.appendChild(c);
+  }
+  setTimeout(() => container.remove(), 4000);
+}
+
+// =============== INIT ===============
+loadData();
+</script>
+
+</body>
+</html>
